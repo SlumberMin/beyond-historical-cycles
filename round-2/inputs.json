@@ -1,0 +1,49 @@
+{
+  "observed_2025": {
+    "population": 1404890000,
+    "gdp_initial_100m": 1401879,
+    "ordinary_revenue_100m": 216045,
+    "industrial_profit_100m": 73982,
+    "income_groups": [
+      10150,
+      22702,
+      35536,
+      55586,
+      103778
+    ]
+  },
+  "proxy_2015": {
+    "people": [
+      0.5,
+      0.4,
+      0.1
+    ],
+    "wealth": [
+      0.064,
+      0.262,
+      0.674
+    ]
+  },
+  "scenario": {
+    "surplus": 4000,
+    "public_claim": 0.25,
+    "private_tax": 0.3,
+    "buffer": 0.1,
+    "care_fraction": 0.2,
+    "care_per_client": 1500,
+    "house_fraction": 0.25,
+    "house_per_client": 600,
+    "monthly_combined_housing": 1200,
+    "discount": 0.5,
+    "household_size": 2,
+    "legacy_gap": 0
+  },
+  "source_keys": {
+    "nbs": "国家统计局 2017至2025年度及2026年前三季度居民收入和消费支出情况 表1、表2",
+    "population_gdp_groups": "国家统计局 2025年国民经济和社会发展统计公报",
+    "revenue": "财政部2025年财政收支情况",
+    "profit": "国家统计局2025年规模以上工业企业利润",
+    "proxy": "Piketty Yang Zucman NBER 23368, Table 4. Adults in China, 2015",
+    "alaska": "Alaska PFD Summary of Dividend Applications & Payments, 2015–2025, Dividend Amount"
+  }
+}

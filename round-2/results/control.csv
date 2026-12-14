@@ -1,0 +1,12 @@
+﻿design,controller,lost_if_unavailable,available
+shared_gate,A,0.25,0.75
+shared_gate,B,0.25,0.75
+shared_gate,C,0.25,0.75
+shared_gate,D,0.25,0.75
+shared_gate,X,1.0,0.0
+two_parents,A,0.5,0.5
+two_parents,B,0.5,0.5
+separate,A,0.25,0.75
+separate,B,0.25,0.75
+separate,C,0.25,0.75
+separate,D,0.25,0.75

@@ -1,0 +1,13 @@
+﻿pattern,plan,low,middle,top,ratio_top_to_low,top_cash_share
+old_proxy,tax_only,1438.4,2914.0,19952.0,13.87096774,0.5142268
+old_proxy,all_cash,1978.8,3085.5,15864.0,8.01697999,0.41637795
+old_proxy,care,1678.8,2785.5,15564.0,9.27090779,0.4434188
+old_proxy,care_home,1528.8,2635.5,15414.0,10.08241758,0.45875
+equal,tax_only,3880.0,3880.0,3880.0,1.0,0.1
+equal,all_cash,3810.0,3810.0,3810.0,1.0,0.1
+equal,care,3510.0,3510.0,3510.0,1.0,0.1
+equal,care_home,3360.0,3360.0,3360.0,1.0,0.1
+concentrated,tax_only,1080.0,1780.0,26280.0,24.33333333,0.67731959
+concentrated,all_cash,1710.0,2235.0,20610.0,12.05263158,0.54094488
+concentrated,care,1410.0,1935.0,20310.0,14.40425532,0.57863248
+concentrated,care_home,1260.0,1785.0,20160.0,16.0,0.6

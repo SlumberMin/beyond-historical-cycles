@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Published models have byte-level checksums, including their original line endings.
+round-1/** -text
+round-2/** -text
+*.pdf binary
+*.docx binary
+*.html -text

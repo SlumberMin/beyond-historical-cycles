@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>我家的未来月账 · 超越历史周期律</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#17352f;--soft:#51655f;--green:#0e6658;--line:#d3dcd6;--coral:#a13e1d;--warm:#f9ece3;--mint:#e1efe8;--white:#fffefa;--pink:#ffc7a4;--serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);line-height:1.65;font-size:16px;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1136px;margin:auto;padding-inline:34px}
+a{color:var(--green);text-underline-offset:3px}
+header{padding-top:26px}
+.mast,.split,.row,.num,.sum{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mast{padding-bottom:14px;border-bottom:1px solid #afc0b7;font-size:13px;letter-spacing:.12em;color:var(--green);font-weight:bold}
+.mast b{background:var(--green);color:white;display:inline-block;padding:2px 7px;margin-right:9px;letter-spacing:.06em}
+h1,h2,h3,p{margin:0}h1,h2,.total,.big{font-family:var(--serif)}
+h1{font-size:clamp(34px,4vw,52px);letter-spacing:.03em;line-height:1.23;margin:24px 0 10px}
+h2{font-size:23px;line-height:1.45}
+h3{font-size:16px}
+.sub{font-size:16px;max-width:940px;color:var(--soft)}
+.small,small,footer{font-size:13px;color:var(--soft);line-height:1.7}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
+button,summary,select,input[type=checkbox],input[type=range]{cursor:pointer}
+button{background:transparent;border:1px solid #b8c9bf;padding:8px 13px;font-size:14px;border-radius:7px;line-height:1.5}
+button:hover{background:#e4eee7;border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c98434;outline-offset:2px}
+.choices{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:20px 0}
+#reset{margin-left:auto;color:var(--green);border:none;text-decoration:underline;text-underline-offset:3px}
+.layout{display:grid;grid-template-columns:385px minmax(0,1fr);gap:22px;align-items:start}
+.sheet{padding:23px 26px;border:1px solid var(--line);border-radius:13px;background:var(--white)}
+.tag{font-size:12px;letter-spacing:.16em;color:var(--green);margin-bottom:3px;font-weight:700}
+section+section,details.sep{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.row{margin-top:12px;font-size:15px}
+.row>label{flex:1}
+.row.selectrow{flex-wrap:wrap}
+.num{gap:6px;color:var(--soft);font-size:14px}
+input[type=number],select{min-width:0;border:1px solid #baccc4;border-radius:6px;padding:6px 7px;background:#fafcf9;color:var(--ink);font-size:16px}
+input[type=number]{text-align:right;width:104px;height:37px;font-weight:600}
+input:invalid{background:#fff1e6;border-color:var(--coral)}
+input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}
+input[type=range]{width:100%;margin:9px 0 0;height:21px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:15px}
+.chk.off{opacity:.55}
+.msg{margin-top:10px;font-size:13px;line-height:1.7;color:var(--soft)}
+.slide{margin-top:14px}
+.slide b{font-size:20px;font-family:Georgia,serif;color:var(--green)}
+summary{font-weight:600;font-size:15px;color:var(--green)}
+.outcomes{display:grid;gap:18px}
+.hero{background:#113f38;color:#fffefa;padding:22px 28px 21px;border-radius:13px}
+.hero .small{color:#cae1d9;white-space:nowrap}
+.total{font-weight:bold;line-height:1.4;font-size:27px;margin:9px 0 4px}
+.big{font-family:Georgia,serif;font-size:clamp(42px,5.2vw,62px);padding:0 8px;line-height:1.1;letter-spacing:-.02em}
+.hero[data-status=bad] .total{color:var(--pink)}
+.hero[data-status=good] .total{color:#bcedcf}
+.hint{font-size:14px;color:#e2f0e8}
+.bar{height:10px;background:#d4e3dc29;border-radius:3px;overflow:hidden;margin:7px 0 11px}
+.bar span{height:100%;display:block;background:#92d9b7;border-radius:3px}
+#outbar{background:#edb382}
+.pair{font-size:14px;line-height:1.4}.pair b{font-size:16px;font-weight:500}
+.line{height:1px;background:#ffffff40;margin:16px 0}
+#fund{padding:9px 13px;margin-top:14px;font-size:14px;border-radius:5px;background:#ffffff17}
+#fund.fail{background:#ffe3cc;color:#7c3011;font-weight:600}
+.ledger{padding-top:8px;margin-top:14px;border-top:1px dashed #8aaba1}
+.ledger .split{margin-top:7px;font-size:14px}
+.hero summary{color:#fff;font-weight:400;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;margin:13px 0}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:9px 7px;white-space:nowrap;font-weight:500}
+th{background:#f3f6f0;color:var(--soft);font-size:13px}td:first-child,th:first-child{text-align:left;white-space:normal}
+td:last-child{font-weight:bold}
+tr.chosen td{background:#e5f0e9}
+.positive{color:#106457}.negative{color:var(--coral)}
+.rowbtn{font-size:inherit;padding:0;border:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9bb6ab;text-align:left}
+.rowbtn[aria-pressed=true]{color:#10483f;font-weight:700;background:transparent}
+.warning{padding:9px 13px;margin-top:12px;border-left:3px solid #c77650;background:#fdf4eb;color:#793e26;font-size:14px}
+#budget .split{padding:6px 0;border-bottom:1px dotted var(--line);font-size:14px}
+#budget .split:last-of-type{font-weight:700;color:var(--green);border-bottom:none}
+.note{margin-top:12px;color:var(--soft);font-size:14px}
+.power{margin:22px 0 18px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.power .choices{gap:6px;margin:16px 0 2px}
+.power button{font-size:14px;padding:7px 11px}
+.nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.nodes div{border-radius:5px;text-align:center;font-size:14px;padding:10px 2px;background:var(--mint);color:var(--green)}
+.nodes .gone{background:var(--warm);color:#893312}
+.nodes strong{display:block;font-size:16px;margin-bottom:4px}
+#powerstatus{font-size:19px;font-weight:bold}
+footer{padding-bottom:40px}footer details{margin:14px 0}footer p{margin:8px 0}
+[hidden]{display:none!important}
+#tiny{display:none}
+@media(max-width:960px){.layout{grid-template-columns:330px minmax(0,1fr);gap:16px}.sheet,.hero{padding:18px}td,th{padding:9px 4px}main,header,footer{padding-inline:20px}.power{gap:22px}.power .choices{gap:6px}}
+@media(max-width:810px){.layout,.power{grid-template-columns:100%}.layout{gap:15px}.power{gap:18px}.outcomes{display:contents}.hero{grid-row:1}.controls{grid-row:2}.layout .sheet,.hero{padding:18px 20px}.mast{font-size:12px}.choices{gap:6px;margin:14px 0}button{font-size:14px;padding:7px 10px}header{padding-top:16px}h1{margin-top:17px}h2{font-size:21px}.sub{font-size:15px}#tiny{display:flex;position:sticky;bottom:0;background:#113f38;color:white;padding:11px 19px;z-index:1;font-size:14px}#tiny a{color:white}footer{padding-bottom:20px}#bill{scroll-margin-top:12px}}
+@media(max-width:480px){.hero>.split:first-child{flex-wrap:wrap;gap:0 10px}main,header,footer{padding-inline:13px}.mast{letter-spacing:0}.mast b{margin-right:6px}.layout .sheet,.hero,.power{padding:16px}.total{font-size:23px}.big{font-size:40px}.pair b{font-size:14px}table{font-size:13px}th{font-size:12px}td,th{padding:9px 3px}.power button{padding:6px 9px}.rowbtn{line-height:1.8}#reset{margin-left:0}.row label{font-size:14px}}
+@media print{body{background:white}main,header,footer{max-width:none;padding:0}.mast,.hero,.nodes,.sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}.choices,#tiny{display:none!important}.layout{display:block}.sheet,.hero{margin:12px 0;break-inside:avoid}.outcomes{display:block}details{break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="mast"><span><b>02</b> 超越历史周期律</span><span>家庭试算　·　离线版</span></div>
+<h1>我家的未来月账</h1>
+<p class="sub">假如机器人干了大部分活，明天不用上班，月底还交得起房租吗？先看林岚和妈妈的账，再换成你家的数字。</p>
+<nav class="choices" aria-label="试算例子">
+<button data-demo="lin" aria-pressed="true">林岚母女</button><button data-demo="zhou">老周夫妇</button><button data-demo="rise">机器多赚了</button><button data-demo="fewer">照护需求减半</button><button data-demo="lost">补助被误停</button><button id="reset">恢复初始设置</button>
+</nav></header>
+<main>
+<noscript>请在启用 JavaScript 的浏览器中打开本地文件。所有计算都在本机进行。</noscript>
+<div class="layout">
+<div class="sheet controls">
+<section><p class="tag">自家账单</p>
+<div class="split"><h2>家里要付多少钱？</h2><small>按月算</small></div>
+<div class="row"><label for="people">一起生活的人数</label><span class="num"><input type="number" id="people" min="1" max="20" value="2">人</span></div>
+<div class="row"><label for="home">全家住房、水电、物业</label><span class="num"><input type="number" id="home" min="0" max="9999999" value="1200" step="any">元</span></div>
+<div class="row"><label for="income">全家其他到手收入</label><span class="num"><input type="number" id="income" min="0" max="9999999" step="any" value="0">元</span></div>
+<p class="msg">收入可填工资、养老金和私人投资所得。扣掉相关税费和新增工作成本。下方算出的公共现金会另加。</p>
+<div class="row"><label for="need">需额外照护的人数</label><span class="num"><input type="number" id="need" min="0" max="2" value="1">人</span></div>
+<div class="row"><label for="unit">每位的额外照护费</label><span class="num"><input type="number" id="unit" min="0" max="99999" step="any" value="1500">元</span></div>
+<p class="msg">按全城同一标准试算。参考<a href="https://zfgb.hangzhou.gov.cn/10/105220253/t117220253054/519016.shtml" target="_blank" rel="noopener noreferrer">杭州试行办法</a>，每小时 60 元，1,500 元是 25 小时，2,100 元是 35 小时。这是当地规定范围内的结算价。</p>
+<label class="chk"><input type="checkbox" id="eligible" checked>全家符合住房帮助条件</label>
+<label class="chk" id="stopwrap"><input type="checkbox" id="stop">该领的住房帮助当月被误停</label>
+</section>
+<section><h3>吃穿、出行、看病这些开销</h3>
+<div class="row selectrow"><label for="basis">开销参照</label><select id="basis"><option value="national">全国平均</option><option value="urban">城镇平均</option><option value="rural">农村平均</option><option value="mine">填我家的数</option></select></div>
+<div id="stat">
+<div class="split slide"><label for="cut">假设五类价格下降</label><b id="cutval"></b></div>
+<input type="range" id="cut" min="0" max="80" step="5" value="50">
+<p class="msg">假设吃穿、日用品、交通通信及其他五类降价。教育文化娱乐、医疗保健保持原价。以 2025 年消费量计算。</p></div>
+<div class="row" id="own" hidden><label for="cost">将来全家的其他月开销</label><span class="num"><input type="number" id="cost" value="2428" min="0" max="9999999" step="any">元</span></div>
+<p class="msg" id="ownnote" hidden>填入降价后的金额，剔除住房、水电、物业和额外照护，避免重复计算。这里不再另算降价。</p>
+<p class="note" id="spend"></p>
+</section>
+<section><p class="tag">全社会的假设</p><h2>机器能留下多少钱？</h2>
+<div class="split slide"><label for="machine">平摊到每位居民</label><b id="mv"></b></div>
+<input id="machine" type="range" min="0" max="8000" step="100" value="4000">
+<p class="msg">扣除生产和设备更新等成本后，还没分给任何人的净收益。这是一个假设，没人知道将来能有多少。</p>
+</section>
+<details class="sep" id="more"><summary>改分账比例和公共开销</summary>
+<div class="row"><label for="p">公众享有的收益比例</label><span class="num"><input type="number" id="p" min="0" max="100" step="any" value="25">%</span></div>
+<div class="row"><label for="t">剩余私人收益实际税率</label><span class="num"><input type="number" id="t" min="0" max="100" step="any" value="30">%</span></div>
+<div class="row"><label for="old">每人原有预算要补的缺口</label><span class="num"><input type="number" id="old" min="0" max="999999" step="any" value="0">元</span></div>
+<div class="row"><label for="carefrac">全城需要照护的人</label><span class="num"><input type="number" id="carefrac" min="0.1" max="100" step="any" value="20">%</span></div>
+<div class="row"><label for="rentfrac">全城符合住房帮助的人</label><span class="num"><input type="number" id="rentfrac" min="0.1" max="100" step="any" value="25">%</span></div>
+<p class="msg">先补原有预算，再把余款的 10% 留到坏年份。假设公众的收益权已取得，若还有购买成本，可计入上方缺口。各项需求可以重叠。</p>
+</details>
+<p id="bounds" hidden class="warning" role="alert">超出范围的数按边界值试算。人数取整，照护人数最多等于家庭人数。</p>
+</div>
+<div class="outcomes">
+<div class="hero" id="bill" data-status="bad" aria-live="polite">
+<div class="split"><p id="family">林岚母女</p><span class="small" id="choice"></span></div>
+<div class="total" id="total"></div>
+<p class="hint" id="threshold"></p>
+<div class="line"></div>
+<div class="split pair"><span>全家到手的钱</span><b id="take"></b></div>
+<div class="bar"><span id="inbar"></span></div>
+<div class="split pair"><span>自己要付的账单</span><b id="pay"></b></div>
+<div class="bar"><span id="outbar"></span></div>
+<p id="fund"></p>
+<details class="ledger" open><summary>钱从哪里来，用到哪里去</summary><div id="flows"></div></details>
+</div>
+<div class="sheet">
+<p class="tag">同样的钱，换个分法</p>
+<h2>哪一种对我家更有用？</h2>
+<p class="note">点第一列切换方案。每行都用同一笔公共收入，先付服务，剩下的现金每人一样多。</p>
+<table aria-label="四种给付办法的家庭和公共余额，每月元">
+<thead><tr><th scope="col">怎么分</th><th scope="col">每人现金</th><th scope="col">我家月底</th><th scope="col">公账人均缺口</th></tr></thead>
+<tbody id="compare"></tbody></table>
+<p id="explain" class="small"></p>
+<p id="conditional" class="warning" hidden>带星号的家庭余额假设承诺全部兑现。公共账缺钱时，这一假设可能落空。</p>
+</div>
+<div class="sheet">
+<p class="tag">按全体居民平摊</p>
+<h2>谁出钱，谁拿到了钱？</h2>
+<p id="private" class="note"></p>
+<div id="budget" style="margin-top:12px"></div>
+<p class="msg" id="bnote"></p>
+</div></div></div>
+<div class="power sheet">
+<div><p class="tag">再试一件和钱有关的事</p>
+<h2>有四座机房，谁能让它们停下来？</h2>
+<p class="note">假如每座机房承担同样多的工作。现在，权力最大的一方停止提供服务，还剩几座能帮你接单？</p>
+<div class="choices" aria-label="机房的管理方式"><button data-gate="1" aria-pressed="true">各自独立</button><button data-gate="2">两家母公司</button><button data-gate="4">同一平台授权</button></div>
+</div>
+<div aria-live="polite"><p id="powerstatus"></p><div class="nodes" id="nodes"></div><p class="small" id="reason"></p></div>
+</div>
+</main>
+<footer>
+<details>
+<summary>数据、算法与局限</summary>
+<p>每项金额以 2025 年人民币购买力表示，四舍五入仅用于显示。家庭均为虚构。开销来自<a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html" target="_blank" rel="noopener noreferrer">国家统计局 2025 年居民收入和消费支出情况</a>的八类消费。删除整个居住项，再填写家庭真实现金开销，因其中含有<a href="https://www.stats.gov.cn/hd/lyzx/zxgk/202405/t20240524_1953422.html" target="_blank" rel="noopener noreferrer">自有住房折算的租金</a>。统计平均值不能代表每个家庭，也不等于最低生活标准。</p>
+<p>全体居民人均公共收入等于机器净收益乘以公众收益占比，再加私人部分缴纳的税。原预算缺口优先扣除，正余额按 10% 提取储备，然后扣除本方案的照护、住房承诺。剩余为人人等额的现金。若不够，现金为零，差额单列。居住帮助按符合条件的人数定额计算，本页为防止家庭填报费用低于补贴，最多抵扣当月全部居住费用。公共预算仍按足额承诺预留。错停只影响当月到账，不释放公款。</p>
+<p>家庭余额等于每人现金乘以人数，加上实际到手的住房帮助和其他收入，减去居住、其他生活开销、自费照护。收支相抵所需的机器净收益，还要求公共承诺有经费，假定其他条件都不变。没有模拟房价、投资、税收、供电、照护岗位和价格之间的相互影响。没有估计未来的补贴标准。</p>
+<p>机房部分只展示同一方有权停止服务的范围。没有加入故障概率、备用容量和恢复时间。详见报告第 11 至 14 页。</p>
+</details>
+<p>第二轮研究 · 2026 年 12 月 14 日　网页在本机计算，无需联网，不上传输入。只有点击资料链接时才会打开外部网站。</p>
+</footer>
+<div id="tiny" class="split"><span id="mini"></span><a href="#bill">回到账单 ↑</a></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const baskets={national:[17017,6062],urban:[10155+1941+2033+5251+1164,4298+2932],rural:[6434+997+1140+2944+419,2322+2053]};
+const formats=[0,1,2].map(d=>new Intl.NumberFormat('zh-CN',{maximumFractionDigits:d}));
+const f=(x,d=0)=>formats[d].format(Math.abs(x)<1e-8?0:x);
+const sign=(x,d=0)=>Math.abs(x)<1e-8?'0':(x>0?'＋':'−')+f(Math.abs(x),d);
+const amount=x=>Math.abs(x)<.005?'刚好收支相抵':(x<0?'还差 ':'还剩 ')+f(Math.abs(x),2)+' 元';
+const half=(label,x)=>'<div class="split"><span>'+label+'</span><span>'+x+' 元</span></div>';
+const names=['全部发现金','先付照护','照护＋住房 600','照护＋住房 450'];
+let plan=3,who='lin',gate=1;
+const whoNames={lin:'林岚母女',zhou:'老周夫妇',rise:'林岚母女 · 收益提高',fewer:'林岚母女 · 全城需求减半',lost:'林岚母女 · 误停一个月',mine:'按我家的条件'};
+const inps=[...document.querySelectorAll('.controls input,.controls select')];
+const defaults=Object.fromEntries(inps.map(el=>[el.id,el.type==='checkbox'?el.checked:el.value]));
+$('compare').innerHTML=names.map((n,i)=>'<tr id="c'+i+'"><td><button class="rowbtn" data-plan="'+i+'">'+n+'</button></td><td></td><td></td><td></td></tr>').join('');
+function render(snap=false){
+ let limited=false;
+ function val(k){
+   const el=$(k),raw=Number(el.value);
+   let x=Math.max(+el.min,Math.min(+el.max,raw));
+   if(k==='people'||k==='need')x=Math.round(x);
+   if(x!==raw||el.value==='')limited=true;
+   if(snap)el.value=String(x);
+   return x;
+ }
+ let n=val('people');$('need').max=n;
+ const needs=val('need'),home=val('home'),other=val('income'),unit=val('unit'),m=val('machine'),basis=$('basis').value,cut=val('cut')/100,custom=basis==='mine';
+ const p=val('p')/100,t=val('t')/100,rate=p+(1-p)*t,old=val('old'),carefrac=val('carefrac')/100,rentfrac=val('rentfrac')/100;
+ if(!$('eligible').checked)$('stop').checked=false;
+ const eligible=$('eligible').checked,stopped=eligible&&$('stop').checked;
+ $('stop').disabled=!eligible;$('stopwrap').classList.toggle('off',!eligible);
+ $('stat').hidden=custom;$('own').hidden=!custom;$('ownnote').hidden=!custom;
+ const spend=custom?val('cost'):n*(baskets[basis][0]*(1-cut)+baskets[basis][1])/12;
+ $('bounds').hidden=!limited||snap;
+ $('spend').textContent='合计每月 '+f(spend,2)+' 元，不含居住和额外照护。';
+ $('cutval').textContent=f(cut*100)+'%';$('mv').textContent=f(m)+' 元 / 月';
+ document.querySelectorAll('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demo===who)));
+ $('family').textContent=whoNames[who]+' · '+n+' 人';
+ $('choice').textContent=names[plan]+(plan>=2?' 元/人':'');
+ const pub=m*rate,net=pub-old,res=Math.max(0,net)*.1,free=net-res;
+ function compute(i){
+   const per=[0,0,600,450][i],pool=per*rentfrac,care=i===0?0:unit*carefrac;
+   const cash=Math.max(0,free-care-pool),gap=Math.max(0,care+pool-free);
+   const promised=eligible?Math.min(n*per,home):0,aid=stopped?0:promised,own=i===0?needs*unit:0;
+   const pay=home+own+spend,take=n*cash+other+aid,balance=take-pay;
+   const needpub=old+(care+pool+Math.max(0,(pay-other-aid)/n))/.9;
+   const min=rate>0?needpub/rate:needpub<1e-8?0:Infinity;
+   return {per,pool,care,cash,gap,promised,aid,own,pay,take,balance,min};
+ }
+ const results=names.map((_,i)=>compute(i)),r=results[plan],bad=r.gap>1e-8;
+ $('bill').dataset.status=(bad||r.balance<-.005)?'bad':'good';
+ $('total').innerHTML=(bad?'若兑现，':'')+(Math.abs(r.balance)<.005?'正好收支相抵':(r.balance<0?'每月还差':'每月还剩')+'<span class="big">'+f(Math.abs(r.balance),2)+'</span>元');
+ $('threshold').textContent=Number.isFinite(r.min)?'按人均每月 '+f(m)+' 元机器净收益试算。保证这家人和公共账都不缺钱，约需 '+f(r.min,2)+' 元。':'公共收入比例为零。此时，光靠机器多赚钱也填不上缺口。';
+ $('take').textContent=f(r.take,2)+' 元';$('pay').textContent=f(r.pay,2)+' 元';
+ const max=Math.max(.00001,r.pay,r.take);
+ $('inbar').style.width=100*r.take/max+'%';$('outbar').style.width=100*r.pay/max+'%';
+ $('fund').classList.toggle('fail',bad);
+ $('fund').textContent=(bad?'公共承诺还缺每人 '+f(r.gap,2)+' 元。上方余额依赖尚未筹到的钱。':'本月公共预算够用。')+(stopped&&r.promised>0?'住房帮助少到账 '+f(r.promised,2)+' 元，若补发就会'+amount(r.balance+r.promised)+'。':needs&&plan!==0?'假设全城 '+f(carefrac*100,2)+'% 的人需要照护，家里已约到人，无需另付。':needs?'照护费由家里支付。':'这家人无需额外照护。');
+ $('flows').innerHTML=half('全家领取的等额现金',sign(n*r.cash,2))+half('当月到账的住房帮助',sign(r.aid,2))+half('工资、养老金等其他收入',sign(other,2))+half('居住总开销',sign(-home,2))+half('其他生活开销',sign(-spend,2))+half('额外照护自费',sign(-r.own,2));
+ $('mini').textContent=(bad?'公账缺钱 · 若兑现':'全家每月')+amount(r.balance);
+ results.forEach((u,i)=>{
+   const row=$('c'+i);row.classList.toggle('chosen',i===plan);row.querySelector('button').setAttribute('aria-pressed',String(i===plan));
+   row.cells[1].textContent=f(u.cash,2);row.cells[2].textContent=sign(u.balance,2)+(u.gap>1e-8?'*':'');
+   row.cells[2].className=u.balance<-.005?'negative':'positive';row.cells[3].textContent=f(u.gap,2);row.cells[3].className=u.gap>1e-8?'negative':'';
+ });
+ $('conditional').hidden=!results.some(d=>d.gap>1e-8);
+ $('explain').textContent='金额为元／月。600 和 450 指每位符合条件者的住房帮助上限。'+(r.per&&eligible&&n*r.per>home?'你家的实际住房费用更低，只补到当月费用为止。':'')+(r.per?'这一行每人领 '+f(r.cash,2)+' 元现金，另按需要安排照护和住房。':plan===1?'这一行只承担照护，住房开销自己付。':'这一行把钱全部发给每个人，住房和照护都得自费。');
+ $('private').textContent='每人对应的 '+f(m)+' 元机器净收益中，私人所有者税后留下 '+f(m-pub,2)+' 元，公共部门取得 '+f(pub,2)+' 元。私人收益各家不同，请把你家实际拿到的部分填入其他收入。';
+ $('budget').innerHTML=half('公众享有的收益',sign(m*p,2))+half('私人部分缴纳的税',sign(m*(1-p)*t,2))+half('原有预算要补的缺口',sign(-old,2))+half('留作储备',sign(-res,2))+half('平均用于照护',sign(-r.care,2))+half('平均用于住房',sign(-r.pool,2))+(bad?half('仍需另筹',f(r.gap,2)):half('每人能分到的现金',f(r.cash,2)));
+ $('bnote').textContent='这里按全城人头平摊。'+(plan?'假设有 '+f(carefrac*100,2)+'% 的人需要额外照护。':'')+(r.per?'按 '+f(rentfrac*100,2)+'% 的人预留住房帮助。':'')+'只计算经费，实际能提供几套房、多少个夜班，仍需另查。';
+}
+function machines(v){
+ gate=v;
+ document.querySelectorAll('[data-gate]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gate===gate)));
+ $('powerstatus').textContent='一方能停掉 '+v*25+'% 的工作，还剩 '+(4-v)+' 座。';
+ $('nodes').innerHTML=Array.from('甲乙丙丁',(c,i)=>'<div class="'+(i<v?'gone':'')+'"><strong>'+c+'机房</strong>'+(i<v?'已停用':'可接单')+'</div>').join('');
+ $('reason').textContent=({1:'假设四家各自有独立授权和运行条件。仍要现场试一次，看订单和材料能否顺利转走。',2:'每家母公司都能让自己名下的两座机房停止服务。看招牌会高估选择，得看谁能做决定。',4:'机房的老板各不相同，但都需同一平台批准才能开机。给公共服务留一条能独立办事的路。'})[v];
+}
+function setDemo(k){
+ who=k;plan=3;
+ const s={...defaults,...(k==='zhou'?{home:300,need:0,eligible:false}:{}),...(k==='rise'?{machine:5000}:{}),...(k==='lost'?{stop:true}:{}),...(k==='fewer'?{carefrac:10}:{})};
+ inps.forEach(el=>{if(el.type==='checkbox')el.checked=s[el.id];else el.value=s[el.id]});
+ render(true);
+}
+inps.forEach(el=>{el.addEventListener('input',()=>{who='mine';render()});el.addEventListener('change',()=>{who='mine';render(true)})});
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>setDemo(b.dataset.demo)));
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{plan=+b.dataset.plan;render()}));
+document.querySelectorAll('[data-gate]').forEach(b=>b.addEventListener('click',()=>machines(+b.dataset.gate)));
+$('reset').addEventListener('click',()=>{setDemo('lin');machines(1);$('more').open=false});
+machines(1);setDemo('lin');
+</script></body></html>

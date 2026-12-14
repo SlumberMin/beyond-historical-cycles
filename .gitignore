@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+~$*
+*.log
+pnas.2218834120.sd02.csv
+round-1/verify_*/
+round-2/recheck-*/
+new_results/
+*.tmp
